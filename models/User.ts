@@ -14,8 +14,8 @@ export interface IUser {
 // Defining a new model with type of the interface previously created
 const userSchema = new Schema<IUser>(
 	{
-		email: {type: string, required: true, unique: true},
-		password: {type: string, required: true},
+		email: {type: String, required: true, unique: true},
+		password: {type: String, required: true},
 	}, { timestamps: true }
 
 );
@@ -25,4 +25,9 @@ userSchema.pre('save', async () => {
 				this.password = await bcrypt.hash(this.password, 8);
 		}
 		next();
-});
+}
+
+// Here building the model from the schema
+const User = models?.User || model<IUser>("User", userSchema);
+
+export default User;
