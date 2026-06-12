@@ -24,5 +24,5 @@ userSchema.pre('save', async () => {
 		if(this.isModified("password")){
 				this.password = await bcrypt.hash(this.password, 8);
 		}
-		next()
+		next();
 });
