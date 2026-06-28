@@ -22,6 +22,7 @@ export interface IVideo {
 
 }
 
+//
 const videoSchema = new Schema<IVideo>(
 	{
 		title: {type: String, required: true},
